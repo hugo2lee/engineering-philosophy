@@ -2,7 +2,17 @@
 
 Use this checklist for a versioned Skill Suite release. The repository is distributed as source through `npx skills`; it is not an npm package.
 
-## v0.4.0 scope
+## v0.6.0 scope
+
+- [ ] Keep exactly 12 active top-level Skills, with the published surface recorded in `skills/registry.yaml`.
+- [ ] Remove `chatgpt-plan-execute` from the discovered Skill directories, active registry, dedicated evals, and handoff tests.
+- [ ] Confirm the README, routing matrix, and installation migration instructions no longer present the retired workflow as active.
+- [ ] Confirm `VERSION` is `0.6.0` and all 12 Skill metadata files, registry entries, README, and CHANGELOG agree.
+- [ ] Confirm existing users can explicitly remove the retired Skill with `npx skills@latest remove chatgpt-plan-execute --global --yes`.
+- [ ] Preserve the already released `v0.5.0` tag and GitHub Release; do not rewrite prior release history.
+- [ ] Do not create the `v0.6.0` tag or GitHub Release until the feature branch is approved and all gates pass.
+
+## Historical v0.4.0 scope
 
 - [ ] Confirm the working tree is clean of unrelated user changes and keep Phase 1 separate from any project-specific implementation.
 - [ ] Keep exactly 12 active top-level Skills, with the intended published surface recorded in `skills/registry.yaml`.
@@ -66,14 +76,14 @@ Use this checklist for a versioned Skill Suite release. The repository is distri
 - [ ] Make implementation commits atomic and explain behavior changes.
 - [ ] Confirm `README.md`, `CHANGELOG.md`, `VERSION`, all Skill metadata, and the intended tag use the same version.
 - [ ] Review the exact commit and CI result before merging to the release branch.
-- [ ] Keep `v0.1.0`, `v0.2.0`, `v0.2.1`, and `v0.3.0` immutable.
-- [ ] Create an annotated `v0.4.0` tag only on the approved release commit.
+- [ ] Keep `v0.1.0`, `v0.2.0`, `v0.2.1`, `v0.3.0`, `v0.4.0`, and `v0.5.0` immutable.
+- [ ] Create an annotated `v0.6.0` tag only on the approved release commit.
 
 Suggested release command after the final commit and successful CI:
 
 ```sh
-git tag -a v0.4.0 <release-commit> \
-  -m "v0.4.0 — Continuous Knowledge Compilation"
+git tag -a vX.Y.Z <release-commit> \
+  -m "vX.Y.Z — <release title>"
 git push origin v0.4.0
 ```
 

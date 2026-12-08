@@ -25,7 +25,7 @@ def write_registry(root: Path, names: list[str]) -> None:
             {
                 "name": name,
                 "status": "active",
-                "version": "0.4.0",
+                "version": "0.6.0",
                 "scope": "global",
                 "allow_implicit_invocation": True,
                 "minimum_eval_cases": 5,
@@ -44,7 +44,7 @@ class RegistryDrivenSkillCountTest(unittest.TestCase):
             names = [f"skill-{index:02d}" for index in range(13)]
             write_registry(root, names)
             validator = RepositoryValidator(root)
-            validator.version = "0.4.0"
+            validator.version = "0.6.0"
 
             validator.validate_publication_registry()
 
@@ -62,7 +62,7 @@ class RegistryDrivenSkillCountTest(unittest.TestCase):
                 encoding="utf-8",
             )
             validator = RepositoryValidator(root)
-            validator.version = "0.4.0"
+            validator.version = "0.6.0"
 
             validator.validate_publication_registry()
 

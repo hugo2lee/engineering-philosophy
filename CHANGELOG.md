@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## v0.6.0 - Focused Engineering Skill Suite
+
+### Removed
+
+- Retired `chatgpt-plan-execute` from the active/published suite, including its Skill files, handoff helper, dedicated tests, and evals. The `v0.5.0` tag and GitHub Release remain unchanged.
+
+### Changed
+
+- Returned the active published set to 12 Skills and bumped all remaining Skill metadata and registry entries to `0.6.0`.
+- Updated installation guidance, routing documentation, release checklist, and validation to reflect the retired workflow and version-generic tag instructions.
+
+### Migration
+
+- Added an explicit `npx skills remove chatgpt-plan-execute --global --yes` migration step for existing global installations.
+
 ## v0.5.0 - ChatGPT Plan Execute Workflow
 
 ### Added

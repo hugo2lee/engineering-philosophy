@@ -650,11 +650,11 @@ class RepositoryValidator:
         checklist_text = checklist.read_text(encoding="utf-8") if checklist.exists() else ""
         if "git tag -a v0.3.0" in checklist_text:
             self.error("release checklist contains a stale v0.3.0 tag command")
-        for marker in ("v0.1.0", "v0.2.0", "v0.2.1", "v0.3.0"):
+        for marker in ("v0.1.0", "v0.2.0", "v0.2.1", "v0.3.0", "v0.4.0", "v0.5.0"):
             if marker not in checklist_text:
                 self.error(f"release checklist must preserve immutable history marker {marker}")
-        if "v0.4.0 <release-commit>" not in checklist_text:
-            self.error("release checklist must use the generic v0.4.0 tag command")
+        if "vX.Y.Z <release-commit>" not in checklist_text:
+            self.error("release checklist must use the generic vX.Y.Z tag command")
 
     def run(self) -> int:
         self.validate_docs_and_version()
